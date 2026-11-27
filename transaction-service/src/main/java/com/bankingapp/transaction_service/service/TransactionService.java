@@ -126,6 +126,9 @@ public class TransactionService {
     private Transaction depositFallback(AmountRequest request, Throwable t) {
         log.warn("Deposit fallback triggered for {}: {}", request.getAccountNumber(), t.getMessage());
 
+        if (t instanceof FeignException.Conflict conflict) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, accountStateMessage(conflict));
+        }
         if (t instanceof FeignException.NotFound) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND,
                     "Account not found: " + request.getAccountNumber());
@@ -137,6 +140,9 @@ public class TransactionService {
     private Transaction withdrawFallback(AmountRequest request, Throwable t) {
         log.warn("Withdraw fallback triggered for {}: {}", request.getAccountNumber(), t.getMessage());
 
+        if (t instanceof FeignException.Conflict conflict) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, accountStateMessage(conflict));
+        }
         if (t instanceof FeignException.NotFound) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND,
                     "Account not found: " + request.getAccountNumber());
@@ -153,6 +159,9 @@ public class TransactionService {
         log.warn("Transfer fallback triggered {} -> {}: {}",
                 request.getFromAccountNumber(), request.getToAccountNumber(), t.getMessage());
 
+        if (t instanceof FeignException.Conflict conflict) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, accountStateMessage(conflict));
+        }
         if (t instanceof FeignException.NotFound) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND,
                     "One of the accounts in this transfer was not found");
@@ -164,6 +173,13 @@ public class TransactionService {
 
         return saveFailedTransaction("TRANSFER", request.getFromAccountNumber(),
                 request.getToAccountNumber(), request.getAmount(), t);
+    }
+
+    // account-service replies 409 with {"message": "..."} when an account is frozen/closed.
+    private String accountStateMessage(FeignException conflict) {
+        java.util.regex.Matcher m = java.util.regex.Pattern
+                .compile("\"message\"\\s*:\\s*\"(.*?)\"").matcher(conflict.contentUTF8());
+        return m.find() ? m.group(1) : "Account cannot process transactions right now";
     }
 
     private Transaction saveFailedTransaction(String type, String from, String to,

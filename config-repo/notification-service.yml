@@ -4,6 +4,13 @@ server:
 spring:
   application:
     name: notification-service
+  datasource:
+    url: jdbc:mysql://${DB_HOST:localhost}:3306/bankapp_notification?createDatabaseIfNotExist=true
+    username: root
+    password: root
+  jpa:
+    hibernate:
+      ddl-auto: update
   kafka:
     bootstrap-servers: ${KAFKA_HOST:localhost}:9092
     consumer:

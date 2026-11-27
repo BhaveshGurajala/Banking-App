@@ -34,6 +34,10 @@ spring:
               uri: lb://TRANSACTION-SERVICE
               predicates:
                 - Path=/api/transactions/**
+            - id: notification-service
+              uri: lb://NOTIFICATION-SERVICE
+              predicates:
+                - Path=/api/notifications/**
 
 jwt:
   secret: ThisIsADevOnlySecretKeyChangeMeInProdMinimum256BitsLong123

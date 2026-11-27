@@ -1,13 +1,18 @@
 import { Outlet } from 'react-router-dom';
-import Navbar from './Navbar.jsx';
+import Sidebar from './Sidebar';
+import Topbar from './Topbar';
+import './Layout.css';
 
-function Layout() {
+export default function Layout() {
   return (
-    <>
-      <Navbar />
-      <Outlet />
-    </>
+    <div className="app-shell">
+      <Sidebar />
+      <div className="app-main">
+        <Topbar />
+        <main className="app-content">
+          <Outlet />
+        </main>
+      </div>
+    </div>
   );
 }
-
-export default Layout;

@@ -1,50 +1,8 @@
-.dashboard {
-  max-width: 700px;
-  margin: 0 auto 3rem;
-  padding: 0 1rem;
-}
-
-.dashboard-greeting {
-  margin-bottom: 1.5rem;
-}
-
-.account-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 12px;
-  margin-bottom: 1.5rem;
-}
-
-.account-card {
-  padding: 1.25rem;
-}
-
-.account-meta {
-  margin-bottom: 4px;
-}
-
-.action-bar {
-  display: flex;
-  gap: 10px;
-}
-
-.action-link {
-  flex: 1;
-  text-align: center;
-  text-decoration: none;
-  padding: 10px 12px;
-  border-radius: var(--radius);
-  font-size: 14px;
-  font-weight: 600;
-}
-
-.section-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 1.5rem;
-}
-
-.section-header .dashboard-greeting {
-  margin-bottom: 0;
-}
+.dashboard { display: flex; flex-direction: column; gap: 20px; }
+.balance-top { display: flex; justify-content: space-between; align-items: center; }
+.balance-amount { font-size: 36px; font-weight: 700; margin: 8px 0 18px; }
+.icon-btn { background: none; border: none; color: inherit; cursor: pointer; font-size: 18px; }
+.quick-actions { display: flex; gap: 12px; }
+.action-link { flex: 1; text-align: center; text-decoration: none; padding: 10px 14px; box-sizing: border-box; }
+.dash-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+@media (max-width: 800px) { .dash-grid { grid-template-columns: 1fr; } }

@@ -24,7 +24,7 @@ function CreateAccount() {
         accountType,
         initialDeposit: parseFloat(initialDeposit) || 0,
       });
-      navigate('/dashboard');
+      navigate('/accounts');
     } catch (err) {
       console.error('Create account failed:', err);
       setError(extractErrorMessage(err, 'Could not create account.'));

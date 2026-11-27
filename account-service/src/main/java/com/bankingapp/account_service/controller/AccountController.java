@@ -3,6 +3,7 @@ package com.bankingapp.account_service.controller;
 import com.bankingapp.account_service.dto.AccountDto;
 import com.bankingapp.account_service.dto.BalanceUpdateRequest;
 import com.bankingapp.account_service.dto.CreateAccountRequest;
+import com.bankingapp.account_service.security.JwtUtil;
 import com.bankingapp.account_service.service.AccountService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -18,6 +19,7 @@ import java.util.List;
 public class AccountController {
 
     private final AccountService accountService;
+    private final JwtUtil jwtUtil;
 
     @PostMapping
     public ResponseEntity<AccountDto> createAccount(@Valid @RequestBody CreateAccountRequest request) {
@@ -44,5 +46,22 @@ public class AccountController {
     public ResponseEntity<AccountDto> credit(@PathVariable String accountNumber,
                                              @Valid @RequestBody BalanceUpdateRequest request) {
         return ResponseEntity.ok(accountService.credit(accountNumber, request.getAmount()));
+    }
+
+    @PutMapping("/{accountNumber}/freeze")
+    public ResponseEntity<AccountDto> freeze(@PathVariable String accountNumber,
+                                             @RequestHeader("Authorization") String authHeader) {
+        return ResponseEntity.ok(accountService.freeze(accountNumber, usernameFrom(authHeader)));
+    }
+
+    @PutMapping("/{accountNumber}/unfreeze")
+    public ResponseEntity<AccountDto> unfreeze(@PathVariable String accountNumber,
+                                               @RequestHeader("Authorization") String authHeader) {
+        return ResponseEntity.ok(accountService.unfreeze(accountNumber, usernameFrom(authHeader)));
+    }
+
+    // The JwtAuthenticationFilter has already validated the token by the time we get here.
+    private String usernameFrom(String authHeader) {
+        return jwtUtil.extractUsername(authHeader.substring(7));
     }
 }

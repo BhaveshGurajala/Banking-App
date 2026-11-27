@@ -1,0 +1,8 @@
+.sidebar { width: 220px; height: 100vh; position: sticky; top: 0; display: flex; flex-direction: column; padding: 20px 14px; background: var(--surface); border-right: 1px solid var(--border); box-sizing: border-box; }
+.sidebar-brand { display: flex; align-items: center; gap: 10px; font-weight: 700; margin-bottom: 28px; padding: 0 6px; }
+.sidebar-logo { width: 32px; height: 32px; border-radius: 8px; background: var(--accent); display: grid; place-items: center; color: #fff; }
+.sidebar-nav { display: flex; flex-direction: column; gap: 4px; flex: 1; }
+.sidebar-link { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 8px; color: var(--text-secondary); text-decoration: none; font-size: 14px; background: none; border: none; cursor: pointer; font-family: inherit; text-align: left; }
+.sidebar-link:hover { background: var(--surface-hover); color: #fff; }
+.sidebar-link.active { background: var(--accent); color: #fff; }
+.sidebar-logout { margin-top: auto; }

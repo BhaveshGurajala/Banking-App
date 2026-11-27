@@ -1,0 +1,5 @@
+.transfers-card { max-width: 480px; }
+.tab-bar { display: flex; gap: 8px; margin-bottom: 18px; border-bottom: 1px solid var(--border); }
+.tab { background: none; border: none; color: var(--text-secondary); padding: 10px 14px; cursor: pointer; font-family: inherit; border-bottom: 2px solid transparent; }
+.tab.active { color: #fff; border-bottom-color: var(--accent); }
+.transfer-form { display: flex; flex-direction: column; gap: 10px; }

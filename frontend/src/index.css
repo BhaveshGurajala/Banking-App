@@ -138,3 +138,10 @@ h1, h2, h3 {
   font-weight: 600;
   font-size: 16px;
 }
+/* ---- shared helpers used by the redesigned pages ---- */
+.panel-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.panel-header h2 { font-size: 16px; }
+.panel-header .button { width: auto; padding: 8px 14px; text-decoration: none; }
+.mini-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--border); }
+.mini-row:last-child { border-bottom: none; }
+.card .card { border: none; padding: 0; background: none; }

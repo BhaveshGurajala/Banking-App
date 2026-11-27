@@ -1,0 +1,6 @@
+.topbar { display: flex; justify-content: space-between; align-items: center; padding: 18px 28px; border-bottom: 1px solid var(--border); }
+.topbar h1 { font-size: 20px; margin: 0; }
+.topbar-user { display: flex; align-items: center; gap: 10px; font-size: 14px; }
+.avatar { width: 34px; height: 34px; border-radius: 50%; background: var(--accent); display: grid; place-items: center; font-size: 12px; font-weight: 600; color: #fff; }
+
+.topbar-right { display: flex; align-items: center; }

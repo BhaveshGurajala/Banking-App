@@ -1,0 +1,10 @@
+.accounts-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+.account-type { text-transform: uppercase; font-size: 12px; letter-spacing: .06em; color: var(--accent); }
+.account-balance { font-size: 26px; font-weight: 700; margin: 8px 0; }
+.account-card-top { display: flex; justify-content: space-between; align-items: center; }
+.status-badge { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 10px; }
+.status-active { background: var(--success-bg); color: var(--success); }
+.status-frozen { background: var(--danger-bg); color: var(--danger); }
+.status-closed { background: var(--surface-hover); color: var(--text-muted); }
+.account-card.frozen { opacity: .8; border-color: var(--danger); }
+.freeze-btn { margin-top: 14px; width: 100%; }
